@@ -1,66 +1,71 @@
-# Chroma: Art-Direction-First Spec, Modos CLI y Auditoría (v8.0)
+# Chroma: Art-Direction-First Spec, Modos CLI y Auditoría (v8.1)
 
-Este manual documenta el flujo en dos etapas de `chroma_engine.py v8.0` bajo Playbook 19 (`v2.0.0`) y Radix Colors Step-9 para `orchesbrand v4.5`, `brandfont` y `astro-web`.
+Este manual documenta el flujo en dos etapas de `chroma_engine.py v8.1` bajo Playbook 19, Radix Colors Step-9 y CSS Color Level 5 para `orchesbrand v4.6`, `brandfont` y `astro-web`.
 
 ---
 
 ## 1. Arquitectura en Dos Etapas (Dirección de Arte -> Compilador OKLCH)
 
-El motor **no inventa "arquetipos enlatados"** para imponer paletas idénticas entre marcas. En cada proyecto —incluso en contenedores ZCP aislados sin acceso a otros clientes— se diseña un `chroma_spec.json` a medida y luego se compila matemáticamente:
+En cada proyecto —incluidos contenedores ZCP aislados— la dirección de arte concibe entre 3 y 6 mundos cromáticos originales en `chroma_spec.json` cubriendo todo el círculo OKLCH (`0°–360°`), y el motor los compila determinísticamente:
 
 ```json
 {
-  "selected_ecosystem_id": "eco_1_oxblood_alabaster",
+  "selected_ecosystem_id": "eco_1_obsidian_amber",
   "vertical_archetype": "editorial_brand",
-  "surface_geometry": { "radius_card": "8px", "radius_control": "4px", "elevation_style": "border_1px" },
+  "surface_geometry": {
+    "radius_card": "10px",
+    "radius_control": "6px",
+    "elevation_style": "layered_depth"
+  },
   "ecosystems": [
     {
-      "id": "eco_1_oxblood_alabaster",
-      "name": "Alabastro & Carmesí Sangre de Buey",
-      "recommended_mode": "light",
+      "id": "eco_1_obsidian_amber",
+      "name": "Obsidiana & Ámbar Bruñido",
+      "recommended_mode": "dark",
       "color_strategy": "Committed",
-      "concept": "Autoridad editorial sin cian genérico ni pasteles apagados.",
-      "light": {
-        "background": "#f8f6f2", "surface": "#efece6", "primary": "#8c151c",
-        "accent": "#1e293b", "secondary": "#554f49", "text_primary": "#141312", "text_muted": "#56514b"
-      },
+      "concept": "Obsidiana cálida con ámbar bruñido Step-9 y acento champán mineral.",
       "dark": {
-        "background": "#111216", "surface": "#181a20", "primary": "#c92a34",
-        "accent": "#d9b99b", "secondary": "#8c8982", "text_primary": "#edeae4", "text_muted": "#a7a49d"
+        "background": "#12100d", "surface": "#1b1812", "primary": "#c97b18",
+        "accent": "#e7c89a", "secondary": "#9a8f7e", "text_primary": "#f3efe8", "text_muted": "#aea494"
+      },
+      "light": {
+        "background": "#faf7f0", "surface": "#efe9dc", "primary": "#9a5a08",
+        "accent": "#1e2a38", "secondary": "#5c5346", "text_primary": "#16130e", "text_muted": "#564e42"
       }
     }
   ]
 }
 ```
 
-Si solo se define `"light"` o solo `"dark"`, `_synthesize_opposite_mode` deriva el modo complementario preservando pigmentos **Step-9** en botones oscuros (texto `#fafaf9` nítido) o modo monocromo platino.
+Cuando se define solo `"light"` o solo `"dark"`, `_synthesize_opposite_mode` deriva la polaridad complementaria manteniendo saturación **Step-9** en botones oscuros o contraste monocromo platino.
 
 ---
 
-## 2. Prioridad de Entradas y Opt-In Estricto de Oráculo
+## 2. Prioridad de Entradas y Opt-In Explícito de Oráculo
 
-1. **`--spec chroma_spec.json`** (o `chroma_spec.json` detectado en `--output-dir` en `--mode auto`): **ruta primaria**.
-2. **`--palette-json <palettes.json>`**: lista de paletas curadas.
-3. **`--seed-hex "#HEX"`** (opcional `--bg-hex`, `--accent-hex`): expansión matemática anclada en marca.
-4. **`--mode brief --brief <astrobranding_*.md>`**: **opt-in explícito** de tabla §3 de Oráculo (requiere pasar `--brief` / `--shards` explícitamente; nunca rastrea `DIAG/` en silencio).
-5. **Fallback limpio PB19:** síntesis editorial sin pasteles ni cianes plantilla.
-
----
-
-## 3. Reglas Duras de Contraste, Gamut y Anti-Slop
-
-- **Gamut Mapping CSS Color 4 (`gamut_map_oklch`):** Búsqueda binaria sobre croma `C` preservando Luminancia (`L`) y Tono (`H`) antes de cuantizar sRGB e inyectar `color(display-p3 ...)`.
-- **Stepping Oscuro Step-9 + Zero Washout:** `_harden_mode_tokens` mantiene los colores ricos (`WCAG >= 3.0:1` contra fondo oscuro, `on_primary >= 4.5:1`) sin lavarlos a pastel `L=0.76`.
-- **Auditoría Dual + Acromática (`C = 0`):** Cuerpo `>= 7.0:1` (`|Lc| >= 75`), UI/Controles `>= 4.5:1`, delta luminancia acromático `>= 0.55` y monotonicidad `Z0 < Z1 <= Z2 <= Z3`.
+1. **`--spec chroma_spec.json`** (o `chroma_spec.json` detectado en `--output-dir` con `--mode auto`): **ruta primaria**.
+2. **`--palette-json <palettes.json>`**: lista de hasta 6 paletas curadas.
+3. **`--seed-hex "#HEX"`** (opcional `--bg-hex`, `--accent-hex`): expansión armónica anclada en color semilla.
+4. **`--mode brief --brief <astrobranding_*.md>`**: **opt-in explícito** de lectura Oráculo (tabla §3 o ejes elementales con 5 mundos en espectro completo).
+5. **Fallback PB19 multi-espectro**: síntesis de 5 mundos con matices diferenciados entre sí y neutros tintados.
 
 ---
 
-## 4. Verificación Real & Captura Headless
+## 3. Reglas de Contraste, Gamut y Profundidad PB19
+
+- **Gamut Mapping CSS Color 4 (`gamut_map_oklch`):** búsqueda binaria sobre croma `C` preservando Luminancia (`L`) y Tono (`H`) antes de cuantizar sRGB y emitir `color(display-p3 ...)`.
+- **Stepping Oscuro Step-9:** `_harden_mode_tokens` conserva pigmentos profundos (`WCAG >= 3.0:1` contra fondo oscuro, `on_primary >= 4.5:1`) y calibra el texto para lectura sostenida.
+- **Profundidad PB19 (`layered_depth`):** emite gradientes interpolados `in oklch`, halo radial sutil, realce especular superior (`--brand-surface-highlight`) y sombra tintada (`--brand-shadow-card`).
+- **Auditoría Dual + Acromática (`C = 0`):** cuerpo `>= 7.0:1` (`|Lc| >= 75`), UI/Controles `>= 4.5:1`, delta acromático `>= 0.55` y monotonicidad `Z0 < Z1 <= Z2 <= Z3`.
+
+---
+
+## 4. Verificación Real y Captura Headless
 
 ```bash
 chroma-engine --brand <BRAND> --spec <ws>/brand/chroma_spec.json --output-dir <ws>/brand
 chroma-engine --test
-google-chrome --headless --no-sandbox --disable-gpu --window-size=1440,1200 \
+google-chrome --headless=new --no-sandbox --disable-gpu --window-size=1440,1100 \
   --virtual-time-budget=2500 --screenshot=/tmp/chroma_check.png \
   "file://<ws>/brand/chroma_preview.html"
 ```

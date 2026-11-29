@@ -6,6 +6,7 @@
   "properties": {
     "engine": { "type": "string" },
     "brand": { "type": "string" },
+    "cadence_source": { "type": "string" },
     "generated_at": { "type": "string" },
     "selected_animation_id": { "type": "string" },
     "bound_symbol_parts": {
@@ -35,6 +36,8 @@
           "name": { "type": "string" },
           "css_class": { "type": "string" },
           "duration_ms": { "type": "integer" },
+          "loop_duration_ms": { "type": "integer" },
+          "continuous_loop": { "type": "boolean" },
           "easing": { "type": "string" },
           "targets": { "type": "array", "items": { "type": "string" } },
           "gpu_properties": { "type": "array", "items": { "type": "string" } }

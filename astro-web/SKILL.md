@@ -4,28 +4,27 @@ description: "Trigger: astro-web, astro 5, astro ssr, server islands, content la
 license: Apache-2.0
 metadata:
   author: "gentleman-programming"
-  version: "3.3"
+  version: "3.4"
 ---
 
-# Astro 5 — High-Performance SSR & Disruptive Vibecoding Craft (v3.3)
+# Astro 5 — High-Performance SSR & Disruptive Vibecoding Craft (v3.4)
 
 ## Activation Contract
-Activate when architecting or optimizing Astro 5 SSR on Zerops: Server Islands (`server:defer`), Astro Actions, Content Layer API, `DESIGN.md` & `brandbook.json` tokens, Anti-Slop Craft Gates, GSAP/Lenis 60fps motion, or decoupled backends (`nats`, `valkey`, `postgresql`, `objectstorage`).
+Activate when architecting or optimizing Astro 5 SSR on Zerops: Server Islands (`server:defer`), Astro Actions, Content Layer API, `DESIGN.md` & `brandbook.json` tokens, Playbook 19 Craft Gates, GSAP/Lenis 60fps motion, SEO/AEO/GEO, or decoupled backends (`nats`, `valkey`, `postgresql`, `objectstorage`).
 
 ## Hard Rules & Positive Guidance
-- **Host, Ports & Keys**: Bind `HOST: "0.0.0.0"` and `PORT: "4321"` (or service port). Prefix public vars `PUBLIC_`, isolate server secrets via `astro:env/server`, and share identical `ASTRO_KEY` across rolling replicas.
+- **Host, Ports & Keys**: Bind `HOST: "0.0.0.0"` and `PORT: "4321"`. Prefix public vars `PUBLIC_`, isolate server secrets via `astro:env/server`, and share identical `ASTRO_KEY` across rolling replicas.
 - **Runtime & Base Selection**: Run SSR on `ubuntu/bun@1.4` (`bun@1.3.9+` glibc parity); deploy `[.]` on ZCP containers and inject `NODE_OPTIONS="--max-old-space-size=1024"` in build envs when bundling React islands + variable fonts.
-- **Craft Floor (`PB19` + `DESIGN.md` Before UI Code)**: Read `19_web_design_systems_craft_and_vibecoding.md`, `{ws_dir}/brand/DESIGN.md`, `design-taste-frontend`, and `impeccable/reference/craft-floor.md` before writing components. Keep each brand's own visual world without cloning reference URLs or falling into uniform cards, gradient text, uppercase hero eyebrows, or arbitrary `0px` corners.
-- **Verified Self-Hosted Fonts Only**: Load real `@fontsource-variable/*` packages from `web_ready_bridge.fontsource_packages` (or physically present `public/fonts/*.woff2`) with CLS-0 fallback overrides; exclude overused AI faces (`Inter`, `Fraunces`, `Instrument Serif`, `Plus Jakarta Sans`, `Space Grotesk`, `DM Sans`, `Outfit`, `Syne`).
-- **Hero Punch & Above-the-Fold Proof**: Deliver a `6–14`-word `H1` (optional focal italic/weight contrast), `<= 26`-word subtitle, zero acronyms in parentheses in H1, immediate interactive proof or human anchor above the fold, `PB06` Direct-Answer below the fold, and compact consent UI that never covers hero CTAs.
-- **Dynamic Ads-First SSR (`/[vertical]/lp/[slug].astro`)**: Hydrate validated `CampaignLandingSpec` JSONs inheriting `[data-brand]` tokens, defaulting to `X-Robots-Tag: noindex, follow` (unless `seo_cluster_id` is set), gating `ViewContent` to acquisition routes, and rendering `<InteractiveProofCalculator />` strictly when `lead_magnet.mechanism !== "none"`.
-- **Lazy 60fps Motion & Physical Craft Gate**: Load `GSAP + ScrollTrigger` (+ optional `Lenis` via `gsap.ticker`) inside `requestIdleCallback` with Astro View Transitions teardown and `prefers-reduced-motion`; validate with `impeccable detect`, `anti-slop-linter`, and batched desktop/mobile browser captures.
+- **Craft Floor & Portable Workflow (`PB19` + `web_craft.wf`)**: Orchestrate multi-brand rollouts via [`web_craft.wf`](file:///var/www/zerops-astrobranding/workflows/web-craft/web_craft.wf) and enforce `PRODUCT.md` -> `DESIGN.md` (with explicit `refusals` and `1440×900` / `390×844` criteria). Keep each brand's visual world distinct from siblings using semantic `--brand-*` tokens, explicit CSS transitions (`transition-colors`/`transition-transform`, avoiding `transition-all`), single-mechanism elevation, symmetric privacy consent buttons, `aria-busy` on async forms, and zero decorative `01/02/03` labels, gradient text, or uppercase hero eyebrows.
+- **Verified Self-Hosted Fonts & Envato SVG Wordmark**: Bundle real `@fontsource-variable/*` packages (or `public/fonts/*.woff2`) with CLS-0 fallback overrides (`0` overused AI faces). When waiting on `.woff2` downloads for an Envato display font, render `BrandWordmark.astro` via `envato_font_preview.py` sanitized inline `<svg>` (`fill="currentColor"` + `.sr-only`).
+- **Hero Punch, SEO-AEO-GEO & Ads-First (`/[vertical]/lp/[slug].astro`)**: Deliver a `6–14`-word `H1`, `<= 26`-word subtitle, above-the-fold proof, `PB06` Direct-Answer below the fold, `<link rel="describedby" href="/llms.txt">`, `@graph` JSON-LD (`ImageObject`), `1200×630` `< 300 KB` `og:image`, 5-layer favicon suite, and isolated `noindex, follow` Ads-First routes with `__attr_session` (`90d`).
+- **Lazy 60fps Motion & Zero-Token Physical Gate**: Animate at most 1 focal choreographed block (`data-motion-focal`) via `requestIdleCallback` with `astro:before-swap` cleanup and `prefers-reduced-motion`; validate with `pb19-craft-gate --strict`, `impeccable detect`, `anti-slop-linter`, and desktop/mobile captures.
 
 ## Decision Gates
 
 | Objective | Strategy | Reference |
 |---|---|---|
 | Architecture Matrix & Actions | Astro 5 SSR, Server Islands, Actions, NATS | [`references/usage.md`](file:///var/www/.agents/skills/astro-web/references/usage.md) |
-| Craft, Fonts, Hero & Motion | `PB19`, `DESIGN.md`, `@fontsource-variable`, GSAP/Lenis | [`references/usage.md#7-anti-slop`](file:///var/www/.agents/skills/astro-web/references/usage.md#7-anti-slop) |
+| Craft, PB19, Fonts & Motion | `PB19`, `pb19-craft-gate`, `@fontsource-variable`, SVG wordmark | [`references/usage.md#7-anti-slop`](file:///var/www/.agents/skills/astro-web/references/usage.md#7-anti-slop) |
 | Admin & Mobile UX | Standalone CSS, `path: "/"`, prefetch guard | [`references/usage.md#11-admin-invariants`](file:///var/www/.agents/skills/astro-web/references/usage.md#11-admin-invariants) |
 | Topology & Lifecycle | Bun, NATS 2.12, Valkey 7.2, Postgres 18 | [`references/infra.md`](file:///var/www/.agents/skills/astro-web/references/infra.md) |

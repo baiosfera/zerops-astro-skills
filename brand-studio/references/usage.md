@@ -36,5 +36,5 @@ run_workflow(
 - **Uso público aprobado:** Roles reales del fundador, marca comercial y `public_brand_concepts` anclados en lenguaje llano en su primera aparición.
 
 ## 4. Reanudar tras Aprobación Visual (Fases 3 a 5)
-Tras aprobar colores y fuentes en `preview_gallery.html` / `chroma_preview.html`, ejecutar con `"start_from_phase": "phase_3_concatenation"` y `"stop_after_phase": "phase_5_critic"`.
+Tras aprobar colores y fuentes en `previews/fontgen_preview.html` / `chroma_preview.html`, ejecutar con `"start_from_phase": "phase_3_concatenation"` y `"stop_after_phase": "phase_5_critic"`.
 Para iterar campañas `Ads-First` sobre anuncios nuevos, usar [`references/ad_campaign_factory.md`](file:///var/www/zerops-astro-skills/brand-studio/references/ad_campaign_factory.md).

@@ -245,18 +245,20 @@ test('OAuthButton renders with custom label', async () => {
 Before coding any Astro surface, read `19_web_design_systems_craft_and_vibecoding.md`, `{ws_dir}/brand/DESIGN.md`, and `impeccable/reference/craft-floor.md` to calibrate 3 dials (*Variance*, *Motion*, *Density*):
 
 1. **Visual World & Surface Integrity (`PRODUCT.md` -> `DESIGN.md`)**:
-   - Derive an original visual world per brand/vertical without cloning external reference layouts or collapsing into generic card grids.
-   - Default radii stay `12–16px` on cards and `8–12px` / `999px` on controls; restrict `0px` exclusively to explicit editorial/brutalist specs. Declare elevation once per surface (subtle `1px` border OR soft directional offset shadow, never stacked heavy borders + wide shadows, and zero `border-left` > 1px callout bars).
-   - Theme browser surfaces (`::selection`, `caret-color`, `scrollbar-color`, `outline: 2px solid`, `tabular-nums`) and guarantee `>= 44x44px` mobile touch targets.
-2. **Verified Self-Hosted Typography (Zero Phantom Fonts)**:
+   - Derive an original visual world per brand/vertical without cloning external reference layouts or collapsing into generic card grids; declare `refusals` and `1440×900` / `390×844` criteria in `DESIGN.md`.
+   - Default radii stay `12–16px` on cards and `8–12px` / `999px` on controls; restrict `0px` exclusively to explicit editorial/brutalist specs. Declare elevation once per surface (subtle `1px` border OR soft directional offset shadow, never stacked heavy borders + `shadow-xl`/`shadow-2xl`, and zero `border-left` > 1px callout bars).
+   - Use explicit transition utilities (`transition-colors`, `transition-transform`) instead of `transition-all`, avoid decorative `01/02/03` numbering, keep privacy consent buttons visually symmetric, expose `aria-busy` on async forms, theme browser surfaces (`::selection`, `caret-color`, `scrollbar-color`, `outline: 2px solid`, `text-decoration-thickness: 1.5px`, `tabular-nums`), and guarantee `>= 44x44px` mobile touch targets.
+2. **Verified Self-Hosted Typography & Envato SVG Wordmark (Zero Phantom Fonts)**:
    - Import only physically bundled `@fontsource-variable/*` packages (`fontgen` `web_ready_bridge.fontsource_packages`) or real `.woff2` files present in `public/fonts/`. Never list uninstalled Envato family strings in `font-family` or fallback to `Plus Jakarta Sans`, `Space Grotesk`, `Inter`, `Fraunces`, `Instrument Serif`, `DM Sans`, `Outfit`, or `Syne`.
-3. **Hero Punch Budget & Above-the-Fold Proof**:
-   - Keep `H1` concise (`6–14` words, optional focal contrast via *editorial italic* or weight—never gradient text, never uppercase eyebrows/kickers above H1/H2, zero acronym definitions in parentheses in H1). Keep subtitle `<= 26` words, pair CTA with real interactive proof or authentic human anchor above the fold, place SEO Direct-Answer blocks below the fold, and keep cookie consent compact without occluding interactive controls.
+   - When an Envato display font lacks local `.woff2` files yet, extract its sanitized vector lockup via `envato_font_preview.py` (`fetch_svg_preview` + `sanitize_inline_svg`) into `BrandWordmark.astro` (`fill="currentColor"` + `<span class="sr-only">`).
+3. **Hero Punch Budget, `seo-aeo-geo` & Above-the-Fold Proof**:
+   - Keep `H1` concise (`6–14` words, optional focal contrast via *editorial italic* or weight—never gradient text, never uppercase eyebrows/kickers above H1/H2, zero acronym definitions in parentheses in H1). Keep subtitle `<= 26` words, pair CTA with real interactive proof or authentic human anchor above the fold, place SEO Direct-Answer blocks below the fold, and keep symmetric cookie consent compact without occluding interactive controls.
+   - Include `<link rel="describedby" href="/llms.txt" type="text/plain" />`, Schema.org `@graph` with `ImageObject`, `1200×630` `< 300 KB` `og:image`, and 5-layer favicon suite (`favicon.svg`, `16x16`, `32x32`, `apple-touch-icon.png`, `site.webmanifest`).
    - Hide oversized sticky-header buttons below `sm` when the hero CTA already sits above the fold to guarantee `scrollWidth <= innerWidth` at `390px`.
 4. **Lazy-Loaded GSAP + ScrollTrigger (+ Optional Lenis) Pattern**:
-   - Defer motion setup via `requestIdleCallback` (fallback `150ms`) so `LCP < 1.0s` and `CLS = 0` stay intact; animate GPU-composited `transform`/`opacity` only, with smooth exponential easing (`cubic-bezier(0.16, 1, 0.3, 1)`), one authored signature motion moment per surface, `prefers-reduced-motion` support, and Astro View Transitions cleanup (`ctx.revert()` on `astro:before-swap`). When pairing `Lenis` + `ScrollTrigger`, sync scroll via `gsap.ticker` with `lagSmoothing(0)`.
-5. **Physical Craft Gate Before Completion**:
-   - Run `.agents/skills/impeccable/scripts/impeccable detect src/pages/ src/components/ src/styles/` (0 anti-patterns), `anti-slop-linter`, and a batched desktop (`1440x900`) + mobile (`390x844`) visual capture check.
+   - Defer motion setup via `requestIdleCallback` (fallback `150ms`) so `LCP < 1.0s` and `CLS = 0` stay intact; animate GPU-composited `transform`/`opacity` only, with smooth exponential easing (`cubic-bezier(0.16, 1, 0.3, 1)`), at most **one** authored focal choreographed moment (`data-motion-focal`) per `.astro` page, `prefers-reduced-motion` support, and Astro View Transitions cleanup (`ctx.revert()` on `astro:before-swap`). When pairing `Lenis` + `ScrollTrigger`, sync scroll via `gsap.ticker` with `lagSmoothing(0)`.
+5. **Zero-Token Physical Craft Gate Before Completion**:
+   - Run `pb19-craft-gate --root . --strict`, `.agents/skills/impeccable/scripts/impeccable detect src/pages/ src/components/ src/styles/`, `anti-slop-linter`, and a batched desktop (`1440x900`) + mobile (`390x844`) visual capture check.
 
 ---
 

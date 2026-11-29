@@ -1,27 +1,31 @@
-# Kinetic: Manual de Motion 60fps GPU-Only y Live Preview (`v2.0`)
+# Kinetic: Manual de Motion 60fps GPU-Only y 6 Presets Vivos (`v3.0`)
 
-Este manual formaliza cómo `kinetic_engine.py v2.0` traduce la doctrina de movimiento de `PB19 v2.0.0` (Módulo 6.3) a presets reutilizables de `0 KB` JS en CSS puro más un hook perezoso compatible con Astro View Transitions.
+Este manual documenta cómo `kinetic_engine.py v3.0` traduce la doctrina de movimiento de `PB19` (Módulo 6.3) a 6 presets reutilizables de `0 KB` JS en CSS puro más un hook perezoso compatible con Astro View Transitions.
 
 ---
 
-## 1. Por qué 3 Presets Sobrios (y Cero Ruido)
+## 1. Los 6 Presets GPU-Only (Entrada + Loop Vivo Visible)
 
-En `astro-web`, el movimiento no adorna tarjetas en bucle ni dispara audios sin permiso: dirige la atención en **un momento coreografiado por vista** respetando `LCP < 1.0s`, `CLS = 0` e `INP < 200ms`.
+Cada preset combina una entrada legible (`950ms–1618ms`) con un bucle continuo (`2600ms–3600ms`) calibrado para percibirse con claridad sin deformar el trazo:
 
-1. **`editorial_reveal` (`650ms`):** revelado por máscara `clip-path` + desplazamiento `translateY(10px -> 0)` en curva exponencial `cubic-bezier(0.16, 1, 0.3, 1)`. Ideal para portadas y encabezados de marca.
-2. **`staggered_precision` (`520ms` + `120ms/trazo`):** entrada secuencial sobre cada trazo real del símbolo (`#symbol-part-1`, `#symbol-part-2`, ...) generado por `symbol-engine`, más micro-elevación `translateY(-2px)` en `:hover`.
-3. **`ambient_signature` (`540ms` + hover `scale(1.035)`):** entrada limpia + respuesta arquitectónica al puntero para cabeceras y navegación.
+1. **`editorial_reveal` (`Revelado Editorial + Respiración`):** revelado en máscara vertical sobre `.mark-wrap` + respiración `scale(1 -> 1.06)` cada `3.2s`.
+2. **`staggered_precision` (`Trazos Escalonados + Pulso Alterno`):** entrada escalonada sobre cada trazo real (`#symbol-part-1..N` / `.k-part-1..N`) seguida de pulso desfasado (`-4px`) cada `2.8s`.
+3. **`orbital_float` (`Flotación Orbital + Péndulo Sutil`):** levitación continua (`-5px` / `-7px`) con oscilación pendular de `±2.8deg` cada `3.6s`.
+4. **`magnetic_pulse` (`Pulso Magnético + Halo Radial`):** doble latido focal (`1.075` / `1.045`) acompañado de anillo radial GPU expansivo cada `2.6s`.
+5. **`counter_assemble` (`Ensamble Contrapuesto`):** los trazos pares e impares convergen desde `-14px` y `+14px` hasta encajar en centro, manteniendo tensión arquitectónica sutil cada `3.2s`.
+6. **`jewel_shimmer` (`Destello Metálico / Joyería`):** emergencia limpia con barrido diagonal de brillo especular (`translateX(-130% -> 170%) skewX(-22deg)`) cada `3.0s`.
 
 ---
 
 ## 2. Invariantes de Rendimiento y Accesibilidad
 
-- **Solo propiedades compuestas GPU:** `opacity`, `transform`, `clip-path`. Queda excluida cualquier propiedad de *Layout* o *Paint* (`width`, `height`, `margin`, `top`, `left`, `transition: all`).
-- **Degradación obligatoria:** todo CSS generado incluye `@media (prefers-reduced-motion: reduce)` anulando animaciones y dejando `opacity: 1` inmediato.
-- **Ciclo de vida Astro:** `astro_lifecycle_ts` encapsula el `IntersectionObserver` dentro de `requestIdleCallback`, limpia en `astro:before-swap` y reinicia en `astro:page-load`.
+- **Solo propiedades compuestas GPU:** `opacity`, `transform` y `clip-path` sobre contenedor.
+- **Sin IDs duplicados en el visor:** `_prepare_card_svg` asigna `id="svg-{card_id}"` y convierte `symbol-mark` / `symbol-part-N` en clases `.k-mark` / `.k-part-N` dentro de `kinetic_preview.html`, manteniendo `#symbol-mark` y `#symbol-part-N` intactos en producción (`BrandMark.astro`).
+- **Degradación `prefers-reduced-motion`:** anula animaciones y capas decorativas (`.k-halo`, `.k-sheen`) dejando visibilidad inmediata (`opacity: 1`).
+- **Ciclo de vida Astro:** `astro_lifecycle_ts` inicia el `IntersectionObserver` dentro de `requestIdleCallback`, limpia en `astro:before-swap` y re-inicializa en `astro:page-load`.
 
 ---
 
 ## 3. Visor Interactivo `kinetic_preview.html`
 
-Permite inspeccionar el símbolo real de `symbol_manifest.json` teñido con `chroma_manifest.json` en los 3 presets a la vez, con botones para repetir animaciones, alternar Dark/Light y simular `prefers-reduced-motion`.
+Incluye 4 controles directos: `Repetir todos`, `Loop: ON/OFF` (aplica `body.no-loop` en todas las reglas y dispara `replayAll()` al instante), `Claro / Oscuro` (sincronizado con `chroma_manifest.json`) y `Sin movimiento`.
