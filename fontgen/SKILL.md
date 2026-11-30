@@ -4,13 +4,13 @@ description: "Trigger: fontgen, tipografia, fuentes, matriz tipografica, design 
 license: Apache-2.0
 metadata:
   author: "gentleman-programming"
-  version: "8.0"
+  version: "8.1"
 ---
 
-# `fontgen` — Variable WOFF2, Astro Fonts API & CLS=0 Engine (v8.0)
+# `fontgen` — 6-Ecosystem 4-Role Variable WOFF2, Astro Fonts API & CLS=0 Engine (v8.1)
 
 ## Activation Contract
-Activate when conceiving, compiling, or auditing typographic systems with `fontgen-engine` (`v8.0` compatible), `envato-font-preview` (`v7.0`), and `brand-preview` (`v1.0`) aligned to Playbook 19 and Astro 2026 Native Fonts API (`fontProviders.fontsource()` + `fontProviders.local()`). Separates **Creative Art Direction** (`font_spec.json`, authored fresh per brand) from **Deterministic Compilation** (26 curated Fontsource variable families, quality-scored Envato discovery, 8D Oráculo `typography_dna`, dual `CLS = 0` metric overrides, and SVG + Web specimens in unified `preview.html`).
+Activate when conceiving, compiling, or auditing typographic systems with `fontgen-engine` (`v8.1`), `envato-font-preview` (`v7.0`), and `brand-preview` (`v2.0`) aligned to Playbook 19 and Astro 2026 Native Fonts API (`fontProviders.fontsource()` + `fontProviders.local()`). Compiles **6 distinct typographic ecosystems** (`eco-1`..`eco-6`) with an explicit **4-role model** (`role_map`: `display_web`, `body_web`, Envato `logo_brand`, Envato `monogram_icon`), 26 curated Fontsource variable families, quality-scored Envato discovery, 8D Oráculo `typography_dna`, dual `CLS = 0` metric overrides, and live SVG + Web specimens in unified `preview.html`.
 
 ## Two-Stage Workflow & Explicit Opt-In
 1. **Stage 1 — Bespoke Art Direction (`font_spec.json`):** Author 3 distinct typographic directions in `<ws>/brand/font_spec.json` (Display Web, Body Web, scale ratio, tracking, and targeted Envato display/accent queries) tailored to brand positioning.

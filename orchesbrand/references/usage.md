@@ -1,13 +1,13 @@
-# Orchesbrand: Manual de Invocación Art-Direction-First & Control de Estado (v5.0)
+# Orchesbrand: Manual de Invocación 6×6×6×6×6, Live Envato & `--apply-selection` (v5.1)
 
-Este documento describe la operativa técnica de `orchesbrand v5.0` sobre proyectos independientes (`ZCP` aislados o multimarca), integrando `chroma v9.0`, `fontgen v8.0`, `envato-font-preview v7.0`, `brand-preview v1.0`, `symbol v2.0` y `kinetic v3.0`.
+Este documento describe la operativa técnica de `orchesbrand v5.1` sobre proyectos independientes (`ZCP` aislados o multimarca), integrando `chroma v9.1`, `fontgen v8.1`, `envato-font-preview v7.0`, `brand-preview v2.0`, `symbol v2.0` y `kinetic v3.0`.
 
 ---
 
-## 1. Flujo en Dos Etapas (Dirección de Arte -> Compiladores)
+## 1. Flujo en Dos Etapas (Dirección de Arte -> Estudio 6×6×6×6×6 -> `--apply-selection`)
 
-1. **Dirección de Arte (`chroma_spec.json` + `font_spec.json`):** Concibe entre 3 y 6 mundos cromáticos de espectro completo y 3 ecosistemas tipográficos originales a partir de la categoría, audiencia y posicionamiento real de la marca.
-2. **Compilación Determinística:**
+1. **Dirección de Arte (`chroma_spec.json` + `font_spec.json`):** Concibe hasta 6 mundos cromáticos de espectro completo y hasta 6 ecosistemas tipográficos originales a partir de la categoría, audiencia y posicionamiento real de la marca.
+2. **Compilación del Estudio Unificado (`preview.html`):**
 ```bash
 orchesbrand --brand <BRAND> --vertical <slug> --brand-brief <brand_brief.json> \
   --chroma-spec <ws>/brand/chroma_spec.json --font-spec <ws>/brand/font_spec.json \
@@ -16,6 +16,12 @@ symbol-engine --input <ws>/brand/icono.svg --brand <BRAND> --chroma <ws>/brand/c
 kinetic-engine --symbol <ws>/brand/symbol/symbol_manifest.json --chroma <ws>/brand/chroma_manifest.json --brand <BRAND> --output-dir <ws>/brand/kinetic
 ```
 3. **Opt-In de Oráculo:** Pasar `--brief <astrobranding_*.md>` y `--shards <15_shards.json>` explícitamente cuando la carta natal forme parte del briefing de marca.
+4. **Previsualización 6×6×6×6×6, Envato en Vivo & Exportación:** Abre `preview.html` para probar en vivo los 6 Chroma, 6 Fontgen (4 roles: `display_web`, `body_web`, `logo_brand`, `monogram_icon`), 6 ADN Oráculo, 6 Symbol y 6 Kinetic; pega cualquier URL/UUID de Envato para previsualizarla y haz clic en **"Exportar selección JSON"** para descargar `brand_selection.json`.
+5. **Aplicar Selección Definitiva a un Proyecto Nuevo o Existente (`astro-web`):**
+```bash
+orchesbrand --apply-selection brand_selection.json --output-dir <ws>/brand --astro-repo <ruta_astro_repo>
+```
+Sincroniza `src/styles/brandbook-theme.css`, `brand_selection.json` y `brandbook.json` sin tocar páginas, copy, rutas ni SEO existentes.
 
 ---
 
