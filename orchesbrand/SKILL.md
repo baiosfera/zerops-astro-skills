@@ -4,13 +4,13 @@ description: "Trigger: orchesbrand, orquestar branding, pipeline de marca, ident
 license: Apache-2.0
 metadata:
   author: "gentleman-programming"
-  version: "5.1"
+  version: "5.2"
 ---
 
-# `orchesbrand` — Orquestador Visual 6×6×6×6×6, ADN Oráculo & PB19 (`v5.1`)
+# `orchesbrand` — Orquestador Visual 6×6×6×6×6 Dark-First, ADN Oráculo & PB19 (`v5.2`)
 
 ## Activation Contract
-Activar para orquestar `chroma` (`v9.1`), `fontgen` (`v8.1`), `envato-font-preview` (`v7.0`), `brand-preview` (`v2.0`), `DESIGN.md` y `brandbook`, tanto para marcas **independientes** (`--chroma-spec` / `--font-spec` / `--brand-brief`) como **con Oráculo** (`--brief <astrobranding_*.md> --shards <15_shards.json>`). Compila un único **`preview.html`** interactivo 6×6×6×6×6 con `Landing Real` (`1440px`/`390px`), cargador Envato en vivo y exportación `brand_selection.json` para aplicación determinística en repos `astro-web` nuevos o existentes.
+Activar para orquestar `chroma` (`v9.2`), `fontgen` (`v8.1`), `envato-font-preview` (`v7.0`), `brand-preview` (`v2.1`), `DESIGN.md` y `brandbook`, tanto para marcas **independientes** (`--chroma-spec` / `--font-spec` / `--brand-brief`) como **con Oráculo** (`--brief <astrobranding_*.md> --shards <15_shards.json>`). Compila un único **`preview.html`** dark-first con `Landing Real` (`1440px`/`390px`), 6 layouts independientes, tintado vivo SVG `<feFlood>` para Envato, cargador Envato (`logo`/`monogram`/`both`) y exportación `brand_selection.json` para `--apply-selection`.
 
 ## Input Routes
 - **Art Direction First (Por Defecto):** `orchesbrand --brand <BRAND> --vertical <slug> --brand-brief <brand_brief.json> [--chroma-spec <ws>/brand/chroma_spec.json] [--font-spec <ws>/brand/font_spec.json] --output-dir <ws>/brand --audit`
@@ -18,9 +18,9 @@ Activar para orquestar `chroma` (`v9.1`), `fontgen` (`v8.1`), `envato-font-previ
 - **Aplicar Selección Definitiva:** `orchesbrand --apply-selection <brand_selection.json> --output-dir <ws>/brand [--astro-repo <ruta_astro>]`
 
 ## Affirmative Operational Standards
-1. **Estudio Unificado 6×6×6×6×6 (`preview.html`):** Presenta 6 mundos `OKLCH` (`chroma v9.1`), 6 ecosistemas tipográficos de 4 roles (`display_web`, `body_web`, `logo_brand`, `monogram_icon` en `fontgen v8.1`), 6 variantes de morfología ADN Oráculo con esquinas refinadas por defecto (`squircle`/`round`/`superellipse` vía `@supports`), 6 marcos `symbol` y 6 presets `kinetic` GPU-only reactivos al Chroma activo.
-2. **Cargador Envato en Vivo & 4 Roles Tipográficos:** El título de marca en el Header usa `display_web` por defecto con toggle a SVG Envato; permite pegar URLs/UUIDs de Envato en vivo y asignarlas como Logo o Monograma.
-3. **Exportación `brand_selection.json` & `--apply-selection`:** Emite un JSON definitivo (`orchesbrand-selection/v1`) y lo aplica sin destruir `brand_architecture`, léxico, rutas ni copy cuando sincroniza `src/styles/brandbook-theme.css` en `--astro-repo`.
+1. **Estudio Unificado 6×6×6×6×6 Dark-First (`preview.html`):** Presenta 6 mundos `OKLCH` dark-first con gradientes multi-stop anti-banding (`chroma v9.2`), 6 ecosistemas tipográficos de 4 roles (`fontgen v8.1`), 6 variantes de morfología ADN Oráculo con esquinas suaves (`squircle`/`round`), 6 disposiciones de Landing, 6 marcos `symbol` reactivos al Chroma vivo y 6 presets `kinetic` con recarga, espera inicial y duración configurables.
+2. **Cargador Envato en Vivo & Tintado Chroma:** Pega cualquier URL/UUID de Envato y asígnala como Logo, Monograma o **Ambos** (`both`) con tintado `<feFlood>` reactivo al Chroma activo.
+3. **Exportación `brand_selection.json` & `--apply-selection`:** Emite un JSON definitivo (`orchesbrand-selection/v1`) con paquetes `@fontsource-variable/*`, layout y timing kinetic; lo aplica sin destruir `brand_architecture`, léxico, rutas ni copy en `--astro-repo`.
 4. **Verificación:** Valida con `orchesbrand --test` y `brand-preview --test` (Chrome Headless E2E).
 
 ## References
