@@ -1,6 +1,6 @@
-# Orchesbrand: Infraestructura Modular, Aislamiento SSoT y Contrato PB19 (v4.6)
+# Orchesbrand: Infraestructura Modular, Aislamiento SSoT y Contrato PB19 (v5.0)
 
-Este documento define la infraestructura de coordinación desacoplada y los contratos SSoT de `orchesbrand v4.6`.
+Este documento define la infraestructura de coordinación desacoplada y los contratos SSoT de `orchesbrand v5.0`.
 
 ---
 
@@ -13,11 +13,11 @@ Este documento define la infraestructura de coordinación desacoplada y los cont
                                        │
         ┌──────────────┬───────────────┼───────────────┬──────────────┐
         ▼              ▼               ▼               ▼              ▼
- [chroma v8.1]   [fontgen v7.1]  [envato v6.0]   [symbol v2.0]  [kinetic v3.0]
+ [chroma v9.0]   [fontgen v8.0]  [envato v7.0]   [symbol v2.0]  [kinetic v3.0]
         │              │               │               │              │
         └──────────────┴───────────────┼───────────────┴──────────────┘
                                        ▼
-                <ws>/brand/{brandbook.json, brandbook-theme.css}
+          <ws>/brand/{brandbook.json, brandbook-theme.css, preview.html}
 ```
 
 ---

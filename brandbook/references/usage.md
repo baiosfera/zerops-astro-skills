@@ -1,6 +1,6 @@
-# Brandbook: Manual de Compilación W3C DTCG 2025.10 y Fusión No Destructiva (`v2.0`)
+# Brandbook: Manual de Compilación W3C DTCG 2025.10 y Fusión No Destructiva (`v2.1`)
 
-Este documento especifica cómo se consolidan los manifiestos de `chroma v6.0`, `fontgen v5.0`, `symbol v2.0` y `kinetic v2.0` dentro de `brandbook.json` y `brandbook-theme.css` para su consumo directo en `astro-web`, `brand-studio`, `brand-play` y `brandfont`.
+Este documento especifica cómo se consolidan los manifiestos de `chroma v9.0`, `fontgen v8.0`, `symbol v2.0` y `kinetic v3.0` dentro de `brandbook.json` y `brandbook-theme.css` para su consumo directo en `astro-web`, `brand-studio`, `brand-play` y `brandfont`.
 
 ---
 
@@ -8,7 +8,7 @@ Este documento especifica cómo se consolidan los manifiestos de `chroma v6.0`, 
 
 Para evitar que una regeneración de colores o fuentes borre el posicionamiento comercial de la marca:
 - **Ramas preservadas:** `metadata`, `brand_architecture`, `voice_tone_and_messaging`, `lexicon`, `target_audience`, `vertical_context`.
-- **Rama actualizada:** `design_system` (`colors`, `typography`, `dtcg_tokens`), heredando `surface_geometry`, `web_ready_bridge` y `astro_web_ready`.
+- **Rama actualizada:** `design_system` (`colors`, `typography`, `design_dna`, `dtcg_tokens`), heredando `surface_geometry`, `web_ready_bridge` y `astro_web_ready`.
 
 ---
 

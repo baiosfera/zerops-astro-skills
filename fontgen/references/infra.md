@@ -1,6 +1,6 @@
-# Fontgen: Infraestructura Astro 2026 Fonts API, WOFF2 Local y `CLS = 0` (`v7.1`)
+# Fontgen: Infraestructura Astro 2026 Fonts API, WOFF2 Local y `CLS = 0` (`v8.0`)
 
-Este documento define el suministro tipográfico en producción para `astro-web`, la sintaxis verificada de Astro 2026 y el contrato de `fontgen_engine.py` + `envato_font_preview.py v6.0`.
+Este documento define el suministro tipográfico en producción para `astro-web`, la sintaxis verificada de Astro 2026 y el contrato de `fontgen_engine.py v8.0` + `envato_font_preview.py v7.0` + `brand_preview.py v1.0`.
 
 ---
 
@@ -46,6 +46,6 @@ export default defineConfig({
 
 ## 3. Contratos de Persistencia y Paridad SSoT
 
-- **Salida Aislada (`--output-dir`):** `font_manifest.json`, `fontgen_<vertical>.md` y `previews/fontgen_preview.html` + `previews/manifest.json`.
+- **Salida Aislada (`--output-dir`):** `font_manifest.json`, `fontgen_<vertical>.md`, `previews/manifest.json` y `preview.html` unificado.
 - **Paridad Obligatoria:** `/var/www/zerops-astrobranding/scripts/fontgen_engine.py` debe mantenerse byte-idéntico a `/var/www/zerops-astro-skills/fontgen/scripts/fontgen_engine.py` (con `sys.dont_write_bytecode = True`).
 - **Validación:** `fontgen-engine --test` + `envato-font-preview --test` + esquema `assets/schemas/font_manifest.schema.json`.

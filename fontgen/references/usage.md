@@ -1,6 +1,6 @@
-# Fontgen: Art-Direction-First Spec, Modos CLI y `fontgen_preview.html` (v7.1)
+# Fontgen: Art-Direction-First Spec, Modos CLI y `preview.html` Unificado (v8.0)
 
-Este manual detalla el flujo en dos etapas de `fontgen_engine.py` y `envato_font_preview.py v6.0` para generar tipografía distintiva en proyectos aislados o multimarca.
+Este manual detalla el flujo en dos etapas de `fontgen_engine.py v8.0`, `envato_font_preview.py v7.0` y `brand_preview.py v1.0` para generar tipografía distintiva en proyectos aislados o multimarca.
 
 ---
 
@@ -35,7 +35,7 @@ La dirección de arte redacta 3 ecosistemas tipográficos contrastantes (por eje
 - **Opt-In Explícito de Oráculo:** `fontgen_engine.py` activa `has_oraculo=True` únicamente cuando se pasan `--shards` o `--brief` explícitos, manteniendo el aislamiento total por workspace.
 - **Catálogo Variable Curado (`GOOGLE_FONTS_CATALOG`):** 26 familias variables auto-hospedables (`Source Serif 4`, `Literata`, `EB Garamond`, `Bodoni Moda`, `Bricolage Grotesque`, `Schibsted Grotesk`, `Hanken Grotesk`, `Albert Sans`, `Familjen Grotesk`, `Onest`, `Work Sans`, `Host Grotesk`, etc.) con rotación y exclusión entre verticales hermanas (`--sibling-workspaces-dir`, `--exclude-fonts`).
 - **Scoring Envato (`_score_candidate`):** prioriza catálogo `popular` con SVG verificado y títulos concisos.
-- **Galería Compacta `fontgen_preview.html` (`envato_font_preview.py v6.0`):** renderiza 1 texto de marca por defecto, muestra los 3 pares web activos arriba y tarjetas Envato limpias con link directo a descarga, selector de paleta Chroma y prueba en vivo.
+- **Preview Unificado `preview.html` (`envato_font_preview.py v7.0` + `brand_preview.py v1.0`):** renderiza 1 texto de marca por defecto, muestra los 3 pares web activos y tarjetas Envato con profundidad PB19 (gradientes OKLCH, sombras, `corner-shape` y Landing Real interactiva).
 
 ---
 
@@ -48,5 +48,5 @@ envato-font-preview --from-manifest <ws>/brand/font_manifest.json --chroma <ws>/
 fontgen-engine --test && envato-font-preview --test
 google-chrome --headless --no-sandbox --disable-gpu --window-size=1440,1100 \
   --virtual-time-budget=2500 --screenshot=/tmp/font_preview.png \
-  "file://<ws>/brand/previews/fontgen_preview.html"
+  "file://<ws>/brand/preview.html"
 ```

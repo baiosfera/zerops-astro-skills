@@ -9,6 +9,7 @@
     "selected_ecosystem_id": { "type": "string" },
     "style_profile": { "type": "string" },
     "has_oraculo": { "type": "boolean" },
+    "typography_dna": { "type": "object" },
     "candidate_ecosystems": {
       "type": "array",
       "minItems": 3,

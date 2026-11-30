@@ -1,6 +1,6 @@
-# Orchesbrand: Manual de Invocación Art-Direction-First & Control de Estado (v4.6)
+# Orchesbrand: Manual de Invocación Art-Direction-First & Control de Estado (v5.0)
 
-Este documento describe la operativa técnica de `orchesbrand v4.6` sobre proyectos independientes (`ZCP` aislados o multimarca), integrando `chroma v8.1`, `fontgen v7.1`, `envato-font-preview v6.0`, `symbol v2.0` y `kinetic v3.0`.
+Este documento describe la operativa técnica de `orchesbrand v5.0` sobre proyectos independientes (`ZCP` aislados o multimarca), integrando `chroma v9.0`, `fontgen v8.0`, `envato-font-preview v7.0`, `brand-preview v1.0`, `symbol v2.0` y `kinetic v3.0`.
 
 ---
 
@@ -21,8 +21,8 @@ kinetic-engine --symbol <ws>/brand/symbol/symbol_manifest.json --chroma <ws>/bra
 
 ## 2. Auditoría Estructural e Inspección Visual
 
-- **Auditoría Estructural (`--audit`):** Valida `>= 3` ecosistemas en `chroma_manifest.json` y `font_manifest.json`, cumplimiento `status_aaa` y presencia de `brandbook.json` + `brandbook-theme.css`.
-- **Inspección Visual en Chrome Headless (`1440x1100`):** Capturar y revisar `chroma_preview.html`, `previews/fontgen_preview.html`, `symbol/symbol_preview.html` y `kinetic/kinetic_preview.html` antes de aprobar la identidad.
+- **Auditoría Estructural (`--audit`):** Valida `>= 3` ecosistemas en `chroma_manifest.json` y `font_manifest.json`, cumplimiento `status_aaa`, presencia de `preview.html` unificado + `brandbook.json` + `brandbook-theme.css` y ausencia de previews divididos legados.
+- **Inspección Visual en Chrome Headless (`1440x1100` y `390x844`):** Capturar y revisar `preview.html` (Landing Real, Mundos Chroma, Tipografía & Envato, ADN Oráculo & Tokens), `symbol/symbol_preview.html` y `kinetic/kinetic_preview.html` antes de aprobar la identidad.
 
 ---
 

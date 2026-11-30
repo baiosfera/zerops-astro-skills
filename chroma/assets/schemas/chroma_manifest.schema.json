@@ -16,9 +16,23 @@
         "radius_card": { "type": "string" },
         "radius_control": { "type": "string" },
         "elevation_style": { "type": "string", "enum": ["border_1px", "soft_shadow", "layered_depth"] },
+        "corner_shape": { "type": "string" },
+        "button_style": { "type": "string" },
+        "shadow_depth": { "type": "string" },
+        "shadow_angle_deg": { "type": "number" },
+        "gradient_strategy": { "type": "string" },
+        "gradient_angle_deg": { "type": "number" },
+        "layout_archetype": { "type": "string" },
+        "density": { "type": "string" },
+        "space_section": { "type": "string" },
+        "card_padding": { "type": "string" },
+        "container_max": { "type": "string" },
+        "prose_measure": { "type": "string" },
         "proportion": { "type": "string" }
       }
     },
+    "design_dna": { "type": "object" },
+    "oraculo_signature": { "type": "object" },
     "ecosystems": {
       "type": "array",
       "minItems": 1,

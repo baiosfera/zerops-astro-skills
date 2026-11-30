@@ -1,6 +1,6 @@
-# Chroma: Infraestructura OKLCH, W3C DTCG 2025.10 y CSS Color Level 5 (v8.1)
+# Chroma: Infraestructura OKLCH, W3C DTCG 2025.10 y CSS Color Level 5 (v9.0)
 
-Este documento especifica el motor matemático `OKLCH`, los tokens de profundidad PB19 y los contratos SSoT de `chroma_engine.py v8.1`.
+Este documento especifica el motor matemático `OKLCH`, los tokens de profundidad PB19, la morfología 8D y los contratos SSoT de `chroma_engine.py v9.0`.
 
 ---
 
@@ -45,6 +45,6 @@ Este documento especifica el motor matemático `OKLCH`, los tokens de profundida
 
 ## 3. Contratos de Persistencia y Validación SSoT
 
-- **Salida Aislada (`--output-dir`):** `chroma_manifest.json` (incluyendo `dtcg_tokens`, `brandfont_export` y `css_integration.depth_tokens`) y `chroma_preview.html` compacto con toggle global Light/Dark y simulación acromática `C=0`.
-- **Integración Downstream:** consumido por `orchesbrand v4.6` (`brandbook.json` + `brandbook-theme.css`), `brand-studio` (`DESIGN.md`), `brandfont` (`brandfont_export`) y `astro-web`.
+- **Salida Aislada (`--output-dir`):** `chroma_manifest.json` (incluyendo `design_dna`, `dtcg_tokens`, `brandfont_export` y `css_integration.depth_tokens`) y `preview.html` unificado con Landing Real, toggle Light/Dark y simulación acromática `C=0`.
+- **Integración Downstream:** consumido por `orchesbrand v5.0` (`brandbook.json` + `brandbook-theme.css`), `brand-studio` (`DESIGN.md`), `brandfont` (`brandfont_export`) y `astro-web`.
 - **Validación:** `python3 -B -c "import ast; ast.parse(open('/var/www/zerops-astrobranding/scripts/chroma_engine.py').read())"` y `chroma-engine --test`.

@@ -1,6 +1,6 @@
-# Chroma: Art-Direction-First Spec, Modos CLI y Auditoría (v8.1)
+# Chroma: Art-Direction-First Spec, Modos CLI y Auditoría (v9.0)
 
-Este manual documenta el flujo en dos etapas de `chroma_engine.py v8.1` bajo Playbook 19, Radix Colors Step-9 y CSS Color Level 5 para `orchesbrand v4.6`, `brandfont` y `astro-web`.
+Este manual documenta el flujo en dos etapas de `chroma_engine.py v9.0` bajo Playbook 19, Radix Colors Step-9, 8D Oráculo Morphology (`oraculo_morphology.py`) y CSS Color Level 5 para `orchesbrand v5.0`, `brandfont` y `astro-web`.
 
 ---
 
@@ -67,5 +67,5 @@ chroma-engine --brand <BRAND> --spec <ws>/brand/chroma_spec.json --output-dir <w
 chroma-engine --test
 google-chrome --headless=new --no-sandbox --disable-gpu --window-size=1440,1100 \
   --virtual-time-budget=2500 --screenshot=/tmp/chroma_check.png \
-  "file://<ws>/brand/chroma_preview.html"
+  "file://<ws>/brand/preview.html"
 ```
