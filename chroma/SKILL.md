@@ -18,7 +18,7 @@ Activate when conceiving, compiling, or auditing brand color and surface-morphol
 2. **Stage 2 — Compile & Harden:**
    `chroma-engine --brand <BRAND> --spec <ws>/brand/chroma_spec.json --output-dir <ws>/brand`
    - Direct alternatives: `--palette-json <palettes.json>`, `--seed-hex "#HEX"`, `--mode brief --brief <astrobranding_*.md>`, or multi-hue editorial synthesis.
-3. **Workspace Isolation:** Emits solely inside `--output-dir` (`chroma_manifest.json` and unified `preview.html` via `brand_preview.py`).
+3. **Workspace Isolation:** Emits solely inside `--output-dir` (`chroma_manifest.json` and unified `preview_<nombre>.html` via `brand_preview.py`).
 
 ## Affirmative Operational Standards
 1. **Full 360° OKLCH Fidelity & Step-9 Dark CTAs:** Preserves art-director pigments verbatim when accessible across all hues (amber, petrol, plum, terracotta, olive, indigo, crimson). In dark mode, renders rich **Step-9 saturated CTAs** (`L ~ 0.46–0.56` with crisp off-white `on_primary >= 4.5:1`) or warm bone monochrome (`#f2efe9`).

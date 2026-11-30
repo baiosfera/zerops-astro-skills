@@ -17,7 +17,7 @@ Activate when conceiving, compiling, or auditing typographic systems with `fontg
 2. **Stage 2 — Compile & Render Specimens:**
    - **Art-Direction Spec (Default):** `fontgen-engine --brand <BRAND> --spec <ws>/brand/font_spec.json --brand-brief <vertical.json> --output-dir <ws>/brand`
    - **Oráculo Opt-In:** Pass `--shards <15_shards.json> --brief <astrobranding_*.md>` explicitly when astrological axes are part of the design brief.
-   - **Web + SVG Preview:** `envato-font-preview --from-manifest <ws>/brand/font_manifest.json --chroma <ws>/brand/chroma_manifest.json --texts "MARCA" --out <ws>/brand/previews --output-html <ws>/brand/preview.html`
+   - **Web + SVG Preview:** `envato-font-preview --from-manifest <ws>/brand/font_manifest.json --chroma <ws>/brand/chroma_manifest.json --texts "MARCA" --out <ws>/brand/previews --output-html <ws>/brand/preview_<nombre>.html`
 3. **Workspace Isolation:** Writes solely inside `--output-dir` (`font_manifest.json`, `fontgen_<vertical>.md`) and supports `--sibling-workspaces-dir` / `--exclude-fonts` for cross-vertical distinctness.
 
 ## Affirmative Operational Standards
