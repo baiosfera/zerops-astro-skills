@@ -1,6 +1,6 @@
-# Orchesbrand: Manual de Invocación 6×6×6×6×6 Dark-First, Live Envato & `--apply-selection` (v5.2)
+# Orchesbrand: Manual de Invocación 6×6×6×6×6 Dark-First, Live Envato & `--apply-selection` (v6.0)
 
-Este documento describe la operativa técnica de `orchesbrand v5.2` sobre proyectos independientes (`ZCP` aislados o multimarca), integrando `chroma v9.2`, `fontgen v8.1`, `envato-font-preview v7.0`, `brand-preview v2.1`, `symbol v2.0` y `kinetic v3.0`.
+Este documento describe la operativa técnica de `orchesbrand v6.0` sobre proyectos independientes (`ZCP` aislados o multimarca), integrando `chroma v10.0`, `fontgen v9.0`, `envato-font-preview v7.0`, `brand-preview v3.0`, `symbol v2.0` y `kinetic v3.0`.
 
 ---
 

@@ -4,13 +4,13 @@ description: "Trigger: chroma, paleta de color, oklch, wcag aaa, apca, psicologi
 license: Apache-2.0
 metadata:
   author: "gentleman-programming"
-  version: "9.2"
+  version: "10.0"
 ---
 
-# `chroma` — Full-Spectrum Dark-First OKLCH, 6× ADN Oráculo & DTCG Engine (v9.2)
+# `chroma` — Continuous 360° Dark-First OKLCH, 6× ADN Oráculo & DTCG Engine (v10.0)
 
 ## Activation Contract
-Activate when conceiving, compiling, or auditing brand color and surface-morphology systems with `chroma-engine` (`v9.2`) aligned to Playbook 19, Radix Colors Step-9 saturation discipline, CSS Borders 4 (`corner-shape` with smooth `squircle`/`round`/`superellipse` defaults), and CSS Color Level 5 (`OKLCH` / `Display P3`), emitting `--brand-text-body` (`>= 12:1` AAA prose) and `@layer base` cascade protection. Separates **Creative Art Direction** (`chroma_spec.json`) from **Deterministic Engineering Compilation** (6 **dark-first** chromatic ecosystems with full WCAG AAA light mode, anti-banding multi-stop OKLCH gradients, 6 `design_dna_variants`, WCAG 2.2 AAA, APCA `0.0.98G-4g`, achromatic `C=0` Z-elevation monotonicity, and W3C DTCG 2025.10 tokens).
+Activate when conceiving, compiling, or auditing brand color and surface-morphology systems with `chroma-engine` (`v10.0`) aligned to Playbook 19, Radix Colors Step-9 saturation discipline, CSS Borders 4 (`corner-shape` with smooth `squircle`/`round`/`superellipse` defaults), and CSS Color Level 5 (`OKLCH` / `Display P3`), emitting `--brand-text-body` (`>= 12:1` AAA prose) and `@layer base` cascade protection. Separates **Creative Art Direction** (`chroma_spec.json`) from **Deterministic Engineering Compilation** (6 **dark-first** continuous 360° OKLCH ecosystems derived from 6 natal axes + vertical copy with >= 32° separation, 24-sector pigment naming, 7-stop anti-banding atmospheric glows, 6 chart-derived `design_dna_variants`, WCAG 2.2 AAA, APCA `0.0.98G-4g`, and W3C DTCG 2025.10 tokens).
 
 ## Two-Stage Workflow & Explicit Opt-In Isolation
 1. **Stage 1 — Bespoke Art Direction (`chroma_spec.json`):** Author 3 to 6 distinct chromatic worlds in `<ws>/brand/chroma_spec.json` grounded in the brand brief, audience mood, and full 360° OKLCH spectrum.
